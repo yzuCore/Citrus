@@ -1,0 +1,2 @@
+# Runs Citrus scripts. Pillow is only for tools/draw_art.py.
+lupa==2.9
