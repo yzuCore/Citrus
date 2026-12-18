@@ -14,12 +14,14 @@ from rich.style import Style
 from rich.text import Text
 from textual import on, work
 from textual.app import App
+from textual.screen import Screen
 from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Button, Input, Label, ListItem, ListView, RichLog, Select, Static, TextArea
 from textual.widgets.text_area import TextAreaTheme
 
 from citrus import engine
+from citrus.logo import PIXELS
 from citrus.orange import Orange
 
 EXAMPLES = Path(__file__).with_name("examples")
@@ -114,6 +116,83 @@ class OrangeView(Static):
         width, height = self.size.width, self.size.height
         if width and height:
             self.update(Text("\n").join(self.orange.draw(width, height, time.monotonic())))
+
+
+def logo():
+    """The orange logo in half-block characters: each character is two pixels, one above the other."""
+    rows = []
+    for top, bottom in zip(PIXELS[0::2], PIXELS[1::2]):
+        row = Text()
+        for i in range(0, len(top), 6):
+            upper, lower = top[i:i + 6], bottom[i:i + 6]
+            if upper == "......" and lower == "......":
+                row.append(" ")
+            elif upper == "......":
+                row.append("▄", style=f"#{lower}")
+            elif lower == "......":
+                row.append("▀", style=f"#{upper}")
+            else:
+                row.append("▀", style=f"#{upper} on #{lower}")
+        rows.append(row)
+    return Text("\n").join(rows)
+
+
+class Splash(Screen):
+    """The loader: the logo and a bar while the sandbox warms up. Any key or click skips it."""
+
+    SECONDS = 1.6
+    DEFAULT_CSS = f"""
+    Splash {{ background: {DARK}; align: center middle; }}
+    Splash #splash {{ width: 40; height: auto; }}
+    Splash Static {{ width: 100%; text-align: center; }}
+    Splash #logo {{ margin-bottom: 1; }}
+    Splash #bar {{ margin-top: 1; }}
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.started, self.warm = time.monotonic(), False
+
+    def compose(self):
+        with Vertical(id="splash"):
+            yield Static(logo(), id="logo")
+            yield Static(Text.assemble(("citrus", f"bold {ORANGE}"), (" executor", CREAM)), id="word")
+            yield Static(Text("Lua scripts for your own Actualic", style=PITH), id="tag")
+            yield Static(id="bar")
+
+    def on_mount(self):
+        self.set_interval(1 / 30, self.tick)
+        self.warm_up()
+
+    @work(thread=True)
+    def warm_up(self):
+        try:  # loading Lua once now makes the first real run quick
+            if engine.available():
+                engine.load_script('command { name = "warm", run = function(ctx) end }', "warm.lua")
+        finally:
+            self.warm = True
+
+    def tick(self):
+        done = min(1.0, (time.monotonic() - self.started) / self.SECONDS)
+        if not self.warm:
+            done = min(done, 0.9)
+        filled = round(done * 30)
+        words = "ready" if done >= 1 else "squeezing the sandbox..."
+        self.query_one("#bar", Static).update(Text.assemble(
+            ("━" * filled, ORANGE), ("━" * (30 - filled), RIND), ("\n" + words, PITH)))
+        if done >= 1 and time.monotonic() - self.started > self.SECONDS + 0.25:
+            self.leave()
+
+    def leave(self):
+        if self.is_current:
+            self.app.pop_screen()
+
+    def on_key(self, event):
+        event.stop()
+        self.leave()
+
+    def on_click(self):
+        self.leave()
 
 
 class Script:
@@ -213,8 +292,9 @@ class Executor(App):
     #ask.shown {{ display: block; }}
     """
 
-    def __init__(self, paths=(), reduced_motion=False):
+    def __init__(self, paths=(), reduced_motion=False, splash=False):
         super().__init__()
+        self.splash = splash
         self.orange = Orange(reduced_motion)
         self.scripts = []
         for path in [*sorted(EXAMPLES.glob("*.lua")), *sorted(Path("scripts").glob("*.lua")), *map(Path, paths)]:
@@ -277,6 +357,8 @@ class Executor(App):
         self._status()
         self._fit(self.size.width, self.size.height)
         self.call_after_refresh(self._greet)  # once the output knows how wide it is
+        if self.splash:
+            self.push_screen(Splash())
 
     def on_resize(self, event):
         self._fit(event.size.width, event.size.height)
@@ -583,4 +665,4 @@ class Executor(App):
 
 
 def run(paths=(), reduced_motion=False):
-    Executor(paths, reduced_motion).run()
+    Executor(paths, reduced_motion, splash=True).run()

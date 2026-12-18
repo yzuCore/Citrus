@@ -41,6 +41,32 @@ class OrangeTests(unittest.TestCase):
 
 
 @unittest.skipUnless(all(importlib.util.find_spec(name) for name in NEEDED), "needs textual, numpy and lupa")
+class SplashTests(unittest.TestCase):
+    def test_the_logo_is_square_and_drawn_in_half_blocks(self):
+        from citrus.executor import logo
+        from citrus.logo import PIXELS, SIZE
+
+        self.assertEqual((len(PIXELS), {len(row) for row in PIXELS}), (SIZE, {SIZE * 6}))
+        rows = logo().plain.split("\n")
+        self.assertEqual(len(rows), SIZE // 2)
+        self.assertTrue(set("".join(rows)) <= {" ", "▀", "▄"})
+
+    def test_the_splash_shows_the_logo_then_gives_way(self):
+        from citrus.executor import Executor, Splash
+
+        async def go():
+            app = Executor(reduced_motion=True, splash=True)
+            async with app.run_test(size=(100, 32)) as pilot:
+                await pilot.pause(0.2)
+                first = isinstance(app.screen, Splash)
+                await pilot.press("space")
+                await pilot.pause(0.2)
+                return first, isinstance(app.screen, Splash)
+
+        self.assertEqual(asyncio.run(go()), (True, False))
+
+
+@unittest.skipUnless(all(importlib.util.find_spec(name) for name in NEEDED), "needs textual, numpy and lupa")
 class ExecutorTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
