@@ -23,7 +23,10 @@ from citrus import engine
 from citrus.orange import Orange
 
 EXAMPLES = Path(__file__).with_name("examples")
-ORANGE, CREAM, LEAF, PITH, RIND, DARK = "#ff921c", "#ffe8c2", "#76d658", "#8a6a4a", "#3a2414", "#140c07"
+# Amber on dark rind. PITH is for quiet text and still reads clearly on SURFACE; FAINT is only for decoration.
+ORANGE, AMBER, CREAM, LEAF, RED = "#ff9a2e", "#ffc46b", "#f7e7cf", "#86d96a", "#ff6b5e"
+PITH, FAINT, RIND = "#b09070", "#6e5238", "#3a2717"
+DARK, SURFACE, RAISED = "#0d0805", "#150d07", "#211409"
 EMBED_COLOURS = {"info": "#5865f2", "success": "#57f287", "warning": "#f0b232", "danger": "#ed4245",
                  "community": "#2bbbad", "music": "#9b59b6", "neutral": "#99aab5"}
 NEW_SCRIPT = '''-- {name}: a fresh script. Press F5 to execute it.
@@ -41,13 +44,13 @@ command {{
 '''
 THEME = TextAreaTheme(
     name="citrus",
-    base_style=Style(color=CREAM, bgcolor="#1a1009"),
-    gutter_style=Style(color="#6b4f36", bgcolor="#1a1009"),
-    cursor_style=Style(color=DARK, bgcolor=ORANGE),
-    cursor_line_style=Style(bgcolor="#24160c"),
-    cursor_line_gutter_style=Style(color=ORANGE, bgcolor="#24160c"),
-    bracket_matching_style=Style(bold=True, color=LEAF),
-    selection_style=Style(bgcolor="#5a3414"),
+    base_style=Style(color=CREAM, bgcolor=SURFACE),
+    gutter_style=Style(color=FAINT, bgcolor=SURFACE),
+    cursor_style=Style(color=DARK, bgcolor=AMBER),
+    cursor_line_style=Style(bgcolor=RAISED),
+    cursor_line_gutter_style=Style(color=AMBER, bgcolor=RAISED, bold=True),
+    bracket_matching_style=Style(bold=True, color=LEAF, underline=True),
+    selection_style=Style(bgcolor="#4a2c10"),
 )
 GREETINGS = ("freshly squeezed and ready.", "zest mode on.", "no pips, no problems.", "peeled and ready to run.")
 
@@ -140,54 +143,73 @@ class Executor(App):
         Binding("ctrl+s", "save", "Save", priority=True),
         Binding("ctrl+n", "new", "New script", priority=True),
         Binding("ctrl+o", "open", "Open", priority=True),
-        Binding("ctrl+l", "clear", "Clear console", priority=True),
+        Binding("ctrl+l", "clear", "Clear output", priority=True),
+        Binding("ctrl+e", "empty", "Empty stores", priority=True),
         Binding("ctrl+q", "quit", "Quit", priority=True),
     ]
     CSS = f"""
     Screen {{ background: {DARK}; color: {CREAM}; }}
-    * {{ scrollbar-background: {DARK}; scrollbar-background-hover: {DARK}; scrollbar-background-active: {DARK};
-         scrollbar-color: {RIND}; scrollbar-color-hover: {PITH}; scrollbar-color-active: {ORANGE};
-         scrollbar-corner-color: {DARK}; scrollbar-size: 1 1; }}
-    #top {{ height: 1; background: {RIND}; padding: 0 1; }}
-    #brand {{ width: 1fr; }}
-    #status {{ width: auto; }}
-    #body {{ height: 1fr; }}
-    #middle {{ width: 1fr; }}
-    #tabs {{ height: 1; background: {DARK}; }}
-    #code {{ height: 1fr; border: none; padding: 0; }}
-    #toolbar {{ height: 1; background: {RIND}; }}
-    #toolbar Button {{ height: 1; min-width: 0; padding: 0 2; margin: 0; border: none;
-                       background: {RIND}; color: {CREAM}; text-style: none; }}
-    #toolbar Button:hover {{ background: {PITH}; color: {DARK}; }}
-    #toolbar Button:focus {{ text-style: bold; }}
-    #toolbar #execute {{ background: {ORANGE}; color: {DARK}; text-style: bold; }}
-    #toolbar #execute:hover {{ background: {CREAM}; }}
-    #runline {{ height: 1; background: {DARK}; }}
-    #command {{ width: 34; }}
-    #command > SelectCurrent {{ background: {RIND}; color: {CREAM}; border: none; }}
-    #command > SelectOverlay {{ background: {RIND}; color: {CREAM}; }}
-    #words {{ width: 1fr; background: {DARK}; color: {CREAM}; border: none; padding: 0 1; }}
-    #words:focus {{ background: #24160c; }}
-    #side {{ width: 34; background: {RIND}; }}
-    #side.narrow {{ width: 26; }}
-    #mascot {{ height: 45%; min-height: 9; max-height: 22; }}
-    #mood {{ height: 1; text-align: center; color: {PITH}; }}
-    .heading {{ height: 1; color: {ORANGE}; text-style: bold; padding: 0 1; margin-top: 1; }}
-    #scripts {{ height: 1fr; min-height: 3; background: {RIND}; }}
-    #scripts > ListItem {{ background: {RIND}; color: {CREAM}; padding: 0 1; }}
-    #scripts > ListItem.-highlight {{ background: {ORANGE} 25%; }}
-    #scripts:focus > ListItem.-highlight {{ background: {ORANGE} 45%; }}
-    #storehead {{ height: 1; margin-top: 1; }}
-    #storehead .heading {{ width: 1fr; margin-top: 0; }}
-    #empty {{ height: 1; min-width: 0; padding: 0 1; margin: 0 1 0 0; border: none; background: {DARK};
-              color: {PITH}; text-style: none; }}
-    #empty:hover {{ color: {CREAM}; }}
-    #stores {{ height: auto; max-height: 8; padding: 0 1; }}
-    #console {{ height: 9; background: #0e0804; padding: 0 1; border-top: solid {RIND};
-                border-title-color: {PITH}; scrollbar-size-vertical: 1; }}
-    Screen.short #console {{ height: 6; }}
-    #keys {{ height: 1; background: {RIND}; padding: 0 1; }}
-    #ask {{ dock: bottom; display: none; background: {RIND}; border: none; height: 1; padding: 0 1; }}
+    * {{ scrollbar-background: {SURFACE}; scrollbar-background-hover: {SURFACE}; scrollbar-background-active: {SURFACE};
+         scrollbar-color: {RIND}; scrollbar-color-hover: {FAINT}; scrollbar-color-active: {ORANGE};
+         scrollbar-corner-color: {SURFACE}; scrollbar-size: 1 1; }}
+
+    /* Header: brand, file actions, status */
+    #top {{ height: 1; background: {SURFACE}; padding: 0 1; }}
+    #brand {{ width: auto; }}
+    #files {{ width: 1fr; height: 1; align-horizontal: center; }}
+    #files Button {{ height: 1; min-width: 0; padding: 0 1; margin: 0 1; border: none; background: {SURFACE};
+                     color: {PITH}; text-style: none; }}
+    #files Button:hover {{ color: {CREAM}; background: {RAISED}; }}
+    #status {{ width: auto; padding: 0 1; }}
+
+    #body {{ height: 1fr; padding: 1 1 0 1; }}
+    .panel {{ background: {SURFACE}; border: round {RIND}; border-title-color: {PITH}; border-title-style: bold;
+              border-subtitle-color: {FAINT}; }}
+    .panel:focus-within {{ border: round {ORANGE} 70%; border-title-color: {AMBER}; }}
+
+    /* Editor and its run bar */
+    #middle {{ width: 1fr; margin-right: 1; }}
+    #editor {{ height: 1fr; padding: 0; }}
+    #code {{ height: 1fr; border: none; padding: 0 0 0 1; background: {SURFACE}; }}
+    #runbar {{ height: 1; margin-top: 1; }}
+    #execute {{ height: 1; min-width: 0; padding: 0 2; margin: 0 1 0 0; border: none; background: {ORANGE};
+                color: {DARK}; text-style: bold; }}
+    #execute:hover {{ background: {AMBER}; }}
+    #execute:focus {{ background: {AMBER}; text-style: bold; }}
+    #command {{ width: 22; margin-right: 1; }}
+    #command > SelectCurrent {{ background: {RAISED}; color: {CREAM}; border: none; padding: 0 1; }}
+    #command > SelectOverlay {{ background: {RAISED}; color: {CREAM}; border: round {RIND}; }}
+    #words {{ width: 1fr; background: {RAISED}; color: {CREAM}; border: none; padding: 0 1; }}
+    #words:focus {{ background: #2b1a0c; }}
+    #words > .input--placeholder {{ color: {FAINT}; }}
+    #attach {{ height: 1; min-width: 0; padding: 0 2; margin: 0 0 0 1; border: none; background: {RAISED};
+               color: {PITH}; text-style: none; }}
+    #attach:hover {{ color: {CREAM}; }}
+
+    /* Sidebar */
+    #side {{ width: 34; }}
+    #side.narrow {{ width: 28; }}
+    #mascot {{ height: 11; }}
+    Screen.short #mascot {{ height: 8; }}
+    Screen.tiny #mascot {{ height: 6; }}
+    Screen.short #mood {{ margin-bottom: 0; }}
+    Screen.tall #mascot {{ height: 17; }}
+    #mood {{ height: 1; text-align: center; color: {PITH}; text-style: italic; margin-bottom: 1; }}
+    #hub {{ height: 1fr; min-height: 4; padding: 0 1; }}
+    #scripts {{ height: 1fr; background: {SURFACE}; }}
+    #scripts > ListItem {{ background: {SURFACE}; color: {CREAM}; padding: 0 1; }}
+    #scripts > ListItem.-highlight {{ background: {RAISED}; }}
+    #scripts:focus > ListItem.-highlight {{ background: #3a2210; }}
+    #storebox {{ height: auto; min-height: 3; max-height: 8; padding: 0 1; margin-top: 1; }}
+    #stores {{ height: auto; }}
+
+    /* Output and keys */
+    #console {{ height: 9; margin: 1 1 0 1; padding: 0 1; background: {SURFACE}; }}
+    Screen.short #console {{ height: 8; }}
+    Screen.tiny #console {{ height: 7; }}
+    #keys {{ height: 1; padding: 0 2; margin-top: 1; }}
+    Screen.short #keys {{ margin-top: 0; }}
+    #ask {{ dock: bottom; display: none; background: {RAISED}; border: none; height: 1; padding: 0 1; }}
     #ask.shown {{ display: block; }}
     """
 
@@ -202,50 +224,51 @@ class Executor(App):
 
     def compose(self):
         with Horizontal(id="top"):
-            yield Static(Text.assemble(("🍊 CITRUS", f"bold {ORANGE}"), (" executor", CREAM)), id="brand")
+            yield Static(Text.assemble(("🍊 ", ""), ("citrus", f"bold {ORANGE}"), (" executor", PITH)), id="brand")
+            with Horizontal(id="files"):
+                yield Button("New", id="new", compact=True)
+                yield Button("Open", id="open", compact=True)
+                yield Button("Save", id="save", compact=True)
             yield Static(id="status")
         with Horizontal(id="body"):
             with Vertical(id="middle"):
-                yield Static(id="tabs")
-                languages = TextArea().available_languages
-                yield TextArea.code_editor("", language="lua" if "lua" in languages else None, compact=True, id="code")
-                with Horizontal(id="toolbar"):
+                with Vertical(id="editor", classes="panel"):
+                    languages = TextArea().available_languages
+                    yield TextArea.code_editor("", language="lua" if "lua" in languages else None,
+                                               compact=True, id="code")
+                with Horizontal(id="runbar"):
                     yield Button("▶ Execute", id="execute", compact=True)
-                    yield Button("Attach", id="attach", compact=True)
-                    yield Button("Save", id="save", compact=True)
-                    yield Button("New", id="new", compact=True)
-                    yield Button("Open", id="open", compact=True)
-                    yield Button("Clear", id="clear", compact=True)
-                with Horizontal(id="runline"):
                     yield Select([], prompt="command", id="command", allow_blank=True, compact=True)
-                    yield Input(placeholder="arguments, then Enter to execute", id="words", compact=True)
+                    yield Input(placeholder="arguments", id="words", compact=True)
+                    yield Button("Attach", id="attach", compact=True)
             with Vertical(id="side"):
                 yield OrangeView(self.orange, id="mascot")
                 yield Static(id="mood")
-                yield Label("SCRIPTS", classes="heading")
-                yield ListView(id="scripts")
-                with Horizontal(id="storehead"):
-                    yield Label("STORES", classes="heading")
-                    yield Button("empty", id="empty", compact=True)
-                yield Static(id="stores")
-        yield RichLog(id="console", wrap=True, markup=False, max_lines=500, min_width=20)
-        yield Static(self._keys(), id="keys")
+                with Vertical(id="hub", classes="panel"):
+                    yield ListView(id="scripts")
+                with Vertical(id="storebox", classes="panel"):
+                    yield Static(id="stores")
+        yield RichLog(id="console", classes="panel", wrap=True, markup=False, max_lines=500, min_width=20)
+        yield Static(id="keys")
         yield Input(placeholder="Path to a .lua file, then Enter (Esc cancels)", id="ask", compact=True)
 
     @staticmethod
-    def _keys():
+    def _keys(wide=True):
         out = Text()
-        for key, words in (("F5", "execute"), ("F6", "attach"), ("^S", "save"), ("^N", "new"), ("^O", "open"),
-                           ("^L", "clear"), ("^Q", "quit")):
-            out.append(f" {key} ", style=f"bold {ORANGE}")
-            out.append(f"{words}  ", style=PITH)
+        for key, words, short in (("F5", "execute", "run"), ("F6", "attach", "attach"), ("^S", "save", "save"),
+                                  ("^N", "new", "new"), ("^O", "open", "open"), ("^E", "empty stores", "empty"),
+                                  ("^L", "clear output", "clear"), ("^Q", "quit", "quit")):
+            out.append(f" {key} ", style=f"bold {AMBER} on {RAISED}")
+            out.append(f" {words if wide else short}" + ("   " if wide else "  "), style=PITH)
         return out
 
     def on_mount(self):
         code = self.query_one("#code", TextArea)
         code.register_theme(THEME)
         code.theme = "citrus"
-        self.query_one("#console", RichLog).border_title = "output"
+        self.query_one("#hub").border_title = "Scripts"
+        self.query_one("#storebox").border_title = "Stores"
+        self.query_one("#console").border_title = "Output"
         self._fill_hub()
         if self.scripts:
             self._show(self.scripts[-1] if len(self.scripts) > len(list(EXAMPLES.glob("*.lua"))) else self.scripts[0])
@@ -253,14 +276,17 @@ class Executor(App):
         self._mood("hi! pick a script, then F5.")
         self._status()
         self._fit(self.size.width, self.size.height)
-        self.call_after_refresh(self._greet)  # once the console knows how wide it is
+        self.call_after_refresh(self._greet)  # once the output knows how wide it is
 
     def on_resize(self, event):
         self._fit(event.size.width, event.size.height)
 
     def _fit(self, width, height):
         self.query_one("#side").set_class(width < 100, "narrow")
-        self.screen.set_class(height < 30, "short")
+        self.screen.set_class(height < 36, "short")
+        self.screen.set_class(height < 28, "tiny")
+        self.screen.set_class(height >= 42, "tall")
+        self.query_one("#keys", Static).update(self._keys(wide=width >= 110))
 
     def _greet(self):
         self.say(Text("🍊 " + GREETINGS[int(time.time()) % len(GREETINGS)], style=f"bold {ORANGE}"))
@@ -281,9 +307,11 @@ class Executor(App):
         hub = self.query_one("#scripts", ListView)
         hub.clear()
         for script in self.scripts:
-            marker = "● " if script.changed else "  "
-            where = "example" if script.path.parent == EXAMPLES else "yours"
-            hub.append(ListItem(Label(Text.assemble((marker, ORANGE), (script.name, CREAM), (f" {where}", PITH)))))
+            example = script.path.parent == EXAMPLES
+            hub.append(ListItem(Label(Text.assemble(
+                ("● " if script.changed else ("◇ " if example else "◆ "), ORANGE if script.changed else FAINT),
+                (script.name, CREAM)))))
+        self.query_one("#hub").border_subtitle = "◇ example  ◆ yours"
         if self.current in self.scripts:
             hub.index = self.scripts.index(self.current)
 
@@ -411,7 +439,7 @@ class Executor(App):
         self._stores()
 
     def _oops(self, words, script=None):
-        self.say(Text.assemble(("✖ ", "bold #ed4245"), (words, "#ffb3a8")))
+        self.say(Text.assemble(("✖ ", f"bold {RED}"), (words, "#ffb8ad")))
         self.orange.feel("oops", time.monotonic())
         self._mood("ouch. that one stung.")
         if script is not None and script.attached_text != script.text:
@@ -498,13 +526,13 @@ class Executor(App):
 
     @on(Button.Pressed)
     def pressed(self, event):
-        if event.button.id == "empty":
-            if self.current:
-                self.current.store, self.current.user_store = {}, {}
-                self._stores()
-                self.say(Text("  stores emptied", style=PITH))
-            return
         getattr(self, f"action_{event.button.id}")()
+
+    def action_empty(self):
+        if self.current:
+            self.current.store, self.current.user_store = {}, {}
+            self._stores()
+            self.say(Text("  stores emptied", style=PITH))
 
     # Showing -------------------------------------------------------------------------------------
 
@@ -517,9 +545,9 @@ class Executor(App):
     def _tab(self):
         script = self.current
         if script:
-            self.query_one("#tabs", Static).update(Text.assemble(
-                (f" {script.name} ", f"bold {CREAM} on #1a1009"), ("● " if script.changed else "  ", f"{ORANGE} on #1a1009"),
-                (f"  {shown_path(script.path)}", PITH)))
+            editor = self.query_one("#editor")
+            editor.border_title = f"{script.name} ●" if script.changed else script.name
+            editor.border_subtitle = shown_path(script.path)
 
     def _commands(self):
         commands = self.current.commands if self.current else []
@@ -537,9 +565,11 @@ class Executor(App):
                 out.append(key, style=ORANGE)
                 out.append(f" = {value!r}\n", style=CREAM)
         if not out:
-            out.append("nothing saved yet", style=PITH)
+            out.append("nothing saved yet", style=FAINT)
         out.rstrip()
         self.query_one("#stores", Static).update(out)
+        has = bool(script and (script.store or script.user_store))
+        self.query_one("#storebox").border_subtitle = "^E empties" if has else ""
 
     def _status(self):
         script = self.current
