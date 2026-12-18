@@ -53,6 +53,27 @@ python -m citrus run citrus/examples/oracle.lua oracle will it rain?
 
 **[Read the scripting guide →](citrus/GUIDE.md)** It covers every field of `ctx`, replies, storage and the limits.
 
+### The executor
+
+Citrus has its own app for writing scripts: an editor, a script hub, a console that draws replies the way
+Discord shows them, and an orange that watches every run.
+
+~~~sh
+python -m pip install -r requirements-app.txt
+python -m citrus                       # or: python -m citrus open my-script.lua
+~~~
+
+| Key | Does |
+| --- | --- |
+| F6 | Attach: load the script and list its commands |
+| F5 | Execute the chosen command, attaching first if the script changed |
+| Ctrl+S | Save. A changed example is saved as your own copy in `scripts/` |
+| Ctrl+N / Ctrl+O | A fresh script, or open a `.lua` file |
+| Ctrl+L | Clear the console |
+
+Every run uses the same sandbox as the bot, as "You" in a pretend server, so nothing reaches Discord. The stores
+are kept while the app is open, and the button under them empties them. `--still` keeps the orange still.
+
 ## Examples
 
 | Script | What it shows |

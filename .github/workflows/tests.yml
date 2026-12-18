@@ -17,3 +17,7 @@ jobs:
       - run: python -m unittest tests.test_citrus.SandboxTests -v
       - name: Every example loads
         run: for script in citrus/examples/*.lua; do python -m citrus check "$script"; done
+      - name: The executor app
+        run: |
+          python -m pip install -r requirements-app.txt
+          python -m unittest tests.test_executor -v

@@ -1,0 +1,4 @@
+# The executor app (py -m citrus). The sandbox itself only needs requirements.txt.
+-r requirements.txt
+textual>=8.0
+numpy>=2.0

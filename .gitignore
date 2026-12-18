@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 store.json
+# Your own scripts from the executor stay on your computer.
+scripts/
