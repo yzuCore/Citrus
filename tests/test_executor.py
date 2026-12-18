@@ -31,7 +31,7 @@ class OrangeTests(unittest.TestCase):
         self.assertIn("x", hurt)
         self.assertNotIn("█", hurt)
 
-    def test_moods_wear_off(self):
+    def test_moods_wear_off_after_a_while(self):
         from citrus.orange import Orange
 
         orange = Orange()

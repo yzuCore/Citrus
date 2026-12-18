@@ -1,6 +1,6 @@
 """Try Citrus scripts on your computer, without Discord.
 
-    py -m citrus                                  open the executor (needs requirements-app.txt)
+    py -m citrus                                  open the executor (needs textual and numpy)
     py -m citrus open scripts/coinflip.lua        open the executor with this script
     py -m citrus check scripts/coinflip.lua
     py -m citrus run scripts/coinflip.lua coinflip
@@ -49,7 +49,7 @@ def main(argv=None):
         try:
             from citrus.executor import run as open_executor
         except ImportError:
-            print("The executor needs textual and numpy: py -m pip install -r requirements-app.txt")
+            print("The executor needs textual and numpy: py -m pip install textual numpy")
             return 2
         open_executor(getattr(options, "scripts", ()), getattr(options, "still", False))
         return 0

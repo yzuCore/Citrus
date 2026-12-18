@@ -3,7 +3,7 @@
     py -m citrus                 open the executor
     py -m citrus open a.lua      open it with these scripts in the hub
 
-Needs textual and numpy (py -m pip install -r requirements-app.txt). Nothing here talks to Discord: every run
+Needs textual and numpy (py -m pip install textual numpy). Nothing here talks to Discord: every run
 goes through the same sandbox the bot uses, with a pretend server, channel and author.
 """
 from pathlib import Path
