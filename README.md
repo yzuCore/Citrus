@@ -63,9 +63,11 @@ python -m pip install -r requirements-app.txt
 python -m citrus                       # or: python -m citrus open my-script.lua
 ~~~
 
+On Windows you can double-click `Citrus.bat` instead. It offers to install what the app needs.
+
 | Key | Does |
 | --- | --- |
-| F6 | Attach: load the script and list its commands |
+| F6 | Attach: load the script again and list its commands (opening a script does this for you) |
 | F5 | Execute the chosen command, attaching first if the script changed |
 | Ctrl+S | Save. A changed example is saved as your own copy in `scripts/` |
 | Ctrl+N / Ctrl+O | A fresh script, or open a `.lua` file |

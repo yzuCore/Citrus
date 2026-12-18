@@ -84,11 +84,10 @@ class ExecutorTests(unittest.TestCase):
             return self.console(app), tally.store, app.orange.mood, str(app.query_one("#status").render())
 
         shown, store, mood, status = self.drive(steps)
-        self.assertIn("attached tally.lua", shown)
         self.assertIn("🍊 Tally: 10", shown)
         self.assertEqual(store, {"total": 10})
         self.assertEqual(mood, "happy")
-        self.assertIn("ATTACHED", status)
+        self.assertIn("attached", status)
 
     def test_a_broken_script_hurts_the_orange_and_says_why(self):
         async def steps(app, pilot):
