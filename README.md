@@ -23,7 +23,7 @@ command {
 
 ## Why Citrus
 
-- 🍊 **One file, one command.** No bot code to learn and no restarts: `?citrus reload` picks up changes.
+- 🍊 **One file, one command.** No bot code to learn and no restarts: new and changed scripts load by themselves within a few seconds.
 - 🔒 **Sealed sandbox.** Scripts can't open files, use the internet, reach your token or touch Python. Endless loops and memory hogs are stopped, and `pcall` can't dodge the limit.
 - 💾 **Storage built in.** A store per server and one per person, saved in Actualic's own database. It's covered by its backups and deleted by `?forgetprofile`.
 - 🎨 **Looks like Actualic.** Replies use the same embed colours as every other command, and never ping anyone.
@@ -35,12 +35,12 @@ command {
 
 ## Get started
 
-Citrus ships with Actualic, so there's nothing extra to download into your bot. It arrives in Actualic's next release.
+Citrus ships with Actualic, so there's nothing extra to download into your bot.
 
 1. In your Actualic folder, install Lua for Python: `python -m pip install -r config/requirements-citrus.txt`.
 2. Make a folder for scripts and set `ACTUALIC_CITRUS_SCRIPTS=citrus-scripts` in your `.env`.
 3. Copy an example from [`citrus/examples`](citrus/examples) into it and restart the bot.
-4. Run `?citrus` to see your commands.
+4. Run `?citrus` to see your commands, and `?citrus toss` to run one.
 
 To write and test scripts on their own, use this repository:
 
@@ -71,10 +71,17 @@ On Windows you can double-click `Citrus.bat` instead. It offers to install what 
 | F5 | Execute the chosen command, attaching first if the script changed |
 | Ctrl+S | Save. A changed example is saved as your own copy in `scripts/` |
 | Ctrl+N / Ctrl+O | A fresh script, or open a `.lua` file |
+| F8 | Take a script off your bot, if you've linked one. Your copy stays |
 | Ctrl+L | Clear the console |
 
-Every run uses the same sandbox as the bot, as "You" in a pretend server, so nothing reaches Discord. The stores
-are kept while the app is open, and the button under them empties them. `--still` keeps the orange still.
+Every run uses the same sandbox as the bot, as "You" in a pretend server, so nothing reaches Discord
+unless you link a bot. The stores are kept while the app is open, and the button under them empties them. `--still` keeps the orange still.
+
+### Straight to your bot
+
+Link the executor to your own Actualic with a small `bot.json`, and a script you've saved goes on the bot when you
+execute it, as long as it runs without a problem. [The guide shows how](citrus/GUIDE.md#from-the-executor-straight-to-your-bot).
+It needs Actualic 2026.12.22.7 or newer.
 
 ## Examples
 
