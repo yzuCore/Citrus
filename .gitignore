@@ -3,3 +3,5 @@ __pycache__/
 store.json
 # Your own scripts from the executor stay on your computer.
 scripts/
+# The link to your own bot stays on your computer too.
+bot.json

@@ -13,7 +13,7 @@ import tarfile
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-FILES = ["citrus", "tests/test_citrus.py", "tests/test_executor.py"]
+FILES = ["citrus", "tests/test_citrus.py", "tests/test_citrus_link.py", "tests/test_executor.py"]
 KINDS = {".py", ".lua", ".md"}
 
 
