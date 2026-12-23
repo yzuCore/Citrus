@@ -88,6 +88,7 @@ It needs Actualic 2026.12.22.7 or newer.
 | Script | What it shows |
 | --- | --- |
 | [`toss.lua`](citrus/examples/toss.lua) | The smallest script: one command, one embed. |
+| [`owner.lua`](citrus/examples/owner.lua) | Who owns the server. It needs Actualic 2026.12.23.1 or newer. |
 | [`oracle.lua`](citrus/examples/oracle.lua) | Using what people type, with fields and colours. |
 | [`tally.lua`](citrus/examples/tally.lua) | A server-wide counter, and a command that needs Manage Server. |
 | [`streak.lua`](citrus/examples/streak.lua) | A daily streak for each person, in their own storage. |
